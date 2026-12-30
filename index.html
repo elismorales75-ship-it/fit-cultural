@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fit Cultural | Multiplica</title>
+<style>
+  :root{
+    --navy:#002447; --navy2:#0B4A7F; --azul:#166EA6; --ciano:#00E1FD;
+    --cab:#D6EAF5; --dest:#EAF6FB; --claro:#F5FBFD; --borda:#9EC6DC;
+    --txt:#0d1b2a; --cinza:#64707E;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{margin:0;background:linear-gradient(160deg,#fff 0%,var(--claro) 55%,var(--dest) 100%);
+       color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+       line-height:1.5;display:flex;flex-direction:column;min-height:100%}
+
+  /* ---------- topo ---------- */
+  .topo{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.93);
+        backdrop-filter:blur(8px);border-bottom:1px solid var(--borda)}
+  .topo .inner{max-width:720px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+  .topo img{height:26px}
+  .trilho{flex:1;height:6px;background:var(--cab);border-radius:99px;overflow:hidden}
+  .preench{height:100%;width:0;background:linear-gradient(90deg,var(--navy2),var(--ciano));
+           border-radius:99px;transition:width .35s cubic-bezier(.4,0,.2,1)}
+  .passo{font-size:12.5px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  /* ---------- palco ---------- */
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:22px 20px 10px}
+  .tela{max-width:720px;width:100%;display:none;animation:entra .32s cubic-bezier(.2,.7,.3,1)}
+  .tela.ativa{display:block}
+  @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .etiqueta{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+            color:var(--azul);margin-bottom:10px}
+  h1{font-size:30px;margin:0 0 10px;letter-spacing:-.5px;color:var(--navy)}
+  h2{font-size:22px;margin:0 0 6px;letter-spacing:-.3px;color:var(--navy);font-weight:650}
+  .ajuda{font-size:15px;color:var(--cinza);margin:0 0 20px}
+  .mini{font-size:13px;color:var(--cinza);margin:14px 0 6px;font-weight:600}
+
+  /* ---------- opcoes ---------- */
+  .grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .op{position:relative}
+  .op input{position:absolute;opacity:0;width:0;height:0}
+  .op span{display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;
+           padding:17px 12px;font-size:16px;font-weight:500;min-height:62px;
+           border:2px solid var(--borda);border-radius:14px;background:#fff;
+           transition:transform .12s,border-color .12s,background .12s,color .12s}
+  .op span:hover{border-color:var(--azul);transform:translateY(-2px)}
+  .op input:checked + span{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+  .op input:disabled + span{opacity:.3;cursor:not-allowed;transform:none;border-color:var(--borda);background:#f3f6f8}
+  .op input:focus-visible + span{outline:3px solid var(--ciano);outline-offset:2px}
+
+  .escala{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:4px}
+  .escala .op span{flex-direction:column;gap:5px;min-height:92px;padding:12px 6px;font-size:12.5px;font-weight:600}
+  .escala .op b{font-size:21px;font-weight:700;line-height:1}
+  .escala .op:nth-child(1) span{background:#fff}
+  .escala .op:nth-child(2) span{background:#fbfdfe}
+  .escala .op:nth-child(3) span{background:var(--claro)}
+  .escala .op:nth-child(4) span{background:var(--dest)}
+  .escala .op:nth-child(5) span{background:var(--cab)}
+  .escala .op input:checked + span{background:var(--navy);color:#fff}
+
+  /* ---------- campos ---------- */
+  label.campo{display:block;font-size:14px;font-weight:600;margin:16px 0 7px}
+  input[type=text],input[type=email]{width:100%;padding:15px 16px;font-size:17px;
+       border:2px solid var(--borda);border-radius:13px;background:#fff;font-family:inherit;color:var(--txt)}
+  input[type=text]:focus,input[type=email]:focus{outline:none;border-color:var(--azul)}
+
+  /* ---------- rodape ---------- */
+  .rodape{position:sticky;bottom:0;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);
+          border-top:1px solid var(--borda);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+  .rodape .inner{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  button{font-family:inherit;font-size:16px;font-weight:650;padding:14px 30px;border-radius:12px;
+         border:none;cursor:pointer;background:var(--navy);color:#fff;transition:background .15s,opacity .15s}
+  button:hover{background:var(--navy2)}
+  button:disabled{opacity:.35;cursor:not-allowed}
+  button.sec{background:#fff;color:var(--navy);border:2px solid var(--borda);padding:12px 20px}
+  button.sec:hover{background:var(--dest)}
+  .espaco{flex:1}
+  .dica{font-size:12.5px;color:var(--cinza)}
+
+  /* ---------- final ---------- */
+  .centro{text-align:center}
+  .selo{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:var(--dest);
+        display:flex;align-items:center;justify-content:center;border:3px solid var(--ciano)}
+  .selo svg{width:38px;height:38px;stroke:var(--navy);stroke-width:3;fill:none;
+            stroke-linecap:round;stroke-linejoin:round;
+            stroke-dasharray:40;stroke-dashoffset:40;animation:risca .5s .15s forwards}
+  @keyframes risca{to{stroke-dashoffset:0}}
+  .giro{width:40px;height:40px;margin:0 auto 16px;border:3px solid var(--cab);
+        border-top-color:var(--navy);border-radius:50%;animation:gira .9s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:center}
+  .btns button{flex:1 1 190px}
+  textarea{width:100%;height:84px;font-family:Consolas,monospace;font-size:11px;margin-top:14px;
+           border:2px solid var(--borda);border-radius:12px;padding:11px;background:#fff;color:var(--cinza)}
+  .copiado{display:none;margin-top:10px;color:#047857;font-weight:600;font-size:14px}
+  .aviso{display:none;margin-top:14px;padding:12px 14px;border-radius:11px;
+         background:#fff3f0;border:1px solid #ffc9b8;color:#9a3412;font-size:14px;text-align:left}
+  .alt{margin-top:22px;padding-top:16px;border-top:1px solid var(--cab);font-size:13.5px;color:var(--cinza)}
+
+  @media(max-width:560px){
+    h1{font-size:24px} h2{font-size:19px}
+    main{padding:16px 16px 6px}
+    .op span{font-size:15px;min-height:56px;padding:14px 10px}
+    .escala{gap:5px}
+    .escala .op span{min-height:80px;font-size:10.5px;padding:10px 3px}
+    .escala .op b{font-size:18px}
+    button{padding:13px 22px;font-size:15px}
+    .topo img{height:22px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topo"><div class="inner">
+  <img id="logo" alt="Multiplica">
+  <span class="trilho"><span class="preench" id="preench"></span></span>
+  <span class="passo" id="passo">1 / 1</span>
+</div></div>
+
+<main><div id="palco"></div></main>
+
+<div class="rodape"><div class="inner">
+  <button type="button" class="sec" id="btVoltar">Voltar</button>
+  <span class="espaco"><span class="dica" id="dica"></span></span>
+  <button type="button" id="btSeguir">Continuar</button>
+</div></div>
+
+<script>
+/* ================== CONFIGURAÇÃO DO ENVIO AUTOMÁTICO ==================
+   Cole entre as aspas a URL do app da Web do Google Apps Script
+   (termina em /exec). Enquanto estiver vazio, o formulário funciona no
+   modo manual (e-mail / copiar). Não mexa em mais nada deste arquivo.  */
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbydnK5wVaDkpsl1TfcuZfwl9M62MpLMyBO0nmWKj0ey3K4ph6mZgpSmencrbJ0J9PG5/exec";
+const SEGREDO  = "multiplica-fit-2026";
+/* ====================================================================== */
+
+const D = {"tituloNome":"Nome completo","tituloEmail":"E-mail para contato","tituloData":"Data da resposta","escala":["Nunca","Raramente","Às vezes","Quase sempre","Sempre"],"blocos":[["Decidido","Comunicativo","Paciente","Preciso"],["Analítico","Competitivo","Estável","Entusiasmado"],["Cooperativo","Organizado","Direto","Persuasivo"],["Sociável","Leal","Ousado","Cuidadoso"],["Detalhista","Exigente","Otimista","Prestativo"],["Ponderado","Determinado","Metódico","Expressivo"],["Assertivo","Criterioso","Popular","Constante"],["Empático","Inspirador","Rigoroso","Focado em resultado"],["Falante","Reservado","Impaciente","Conciliador"],["Sistemático","Animado","Previsível","Corajoso"],["Bom ouvinte","Autoconfiante","Perfeccionista","Convincente"],["Carismático","Disciplinado","Objetivo","Acolhedor"]],"frases":["Acompanho indicadores do meu trabalho e sei dizer se estou entregando o combinado.","Construo relação de confiança com outras áreas antes de precisar delas.","Exponho minha posição sem desqualificar quem pensa diferente de mim.","Abro mão de um ganho rápido quando ele exige passar por cima do que considero certo.","Começo com uma versão simples e vou ajustando, em vez de esperar o plano perfeito.","Mudo meu jeito de agir a partir de um feedback difícil que recebo.","Tenho dificuldade em admitir na frente dos outros que errei.","Cuido da entrega do dia a dia e, ao mesmo tempo, de algo que só dá resultado lá na frente.","Comunico problemas e riscos assim que os identifico, mesmo sendo notícia ruim.","Entrego no prazo combinado, mesmo diante de imprevistos.","Quando a pressão aumenta, o resultado vem antes do cuidado com as pessoas.","Uso principalmente o que já sei; aprender coisa nova fica para quando sobrar tempo.","Proponho mudanças no jeito de fazer as coisas, mesmo quando o atual funciona.","Conduzo divergências de forma construtiva, sem deixar a conversa azedar.","Peço ajuda ou opinião assim que percebo que não domino o assunto.","Adio decisões até ter certeza quase total.","Seguro uma informação difícil até ter a solução pronta para apresentar.","Fico desconfortável quando o cenário é incerto e as regras ainda não estão claras.","Quando um plano trava, busco um caminho alternativo em vez de esperar orientação.","Assumo pessoalmente o problema do cliente até ele estar resolvido."],"destino":"suelen.santana@grupomultiplica.com.br"};
+document.getElementById('logo').src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKwAAAA8CAMAAADMiaGpAAAAYFBMVEUCGTkBH0YB4PoC4fkAIkgA2/cDHzoArf8A4fsDHjgAf/8AAP8DHzsAXV0CH0UBH0QAfwAAqqoAAAAAJEgA/v4A5v0AAFQAIkcAAH4AIkYBIkMBIkQAIkUBGkUAPT0A8v/Adj1aAAAAIHRSTlMXaGOlGB5qA97IAgGuAqjFAgMA+gL7A0sCLI7PshYE/gaTnSQAAARQSURBVHja7Zhrg6smEIbBYDTZ7NkWEC8o+f//snMBb2tO3WxPd9ujHxJhEB7H4Z1Rof9DhzhgD9gD9oA9YA/YA/aA/d/AWjg2Rz40fLFnH0LZbwVrbX46ZRtQYMg2DV8Jq0/3qgKoF71lyL+W9j1sVSFtsaItdFmV9+xbwV4RtqyAqrAr2Ky6V/m4x5pmbl22Yt+ytTGEetzWtR+AheN+0tPev1pbgEuzLP9eMRthyyXtqARjj2tbNbMtWzxxS1M7x62+b1e+hhEt/Ny80M3nPDujtTo/lRishb0mVN0aY846xJaElloteTNmSOdBd8b45YCgz8bU+OM/59myJFrOAlaXpAPXaZTTNeD55M0BGmbtuIsxOLesBYLB7fSPYPtPefaeZVWkpc6yQtg/17Cw1CvNICNsfORwkmAd3MfFQb+Q3aBf0NAE58QE28iOw8BBf2BqHBLcbljY+hURgiagDlTIPcVwhI3Pb/AM+7LhWWHMbdGd7ifBrg43k5Fml87eM8u0ecF7Ks8Z9TqHBUQJl9OiHmGFqDlKhVQMO0i01RAJgsKhrVutZN/BeRNhXY0XAVcN/ZJplOx6Gr8PVue8qwBTj4zXpWelZ9cKb/qOYI3p0DUCw5BgleGjx0iRZDhTh6+1YliFF8HN9DyyU050fOrFXlgQVv2HRv+iDlj7ArVBWZ1yO4OVtBienv8WtiYmbvSeooZh6aKGIqlH4A7vy3cddrzTtEew+NiRL9UDBdYGmNgmWI1RGxw6+AGsG1oUjcExbFQNLX6Q3wi2RYMGzB4j/M2LV9FLXEOiIeyE1bDV82qEtRuw9GxrXPIBLKnaBa8YYaUO0O3ROAsDg6IsnFYRRw2KZ9kNq+0YBoXeCANcyEPEgpMWsMMaFqQqwXrRxBwhZ56VHLgJiWLAbGSLn8HquMFio1htME15KZ20vO6WZ5spDCiNkRCsYZtAyZmTo7lcdsAWS1ibpIs1IVW5EbYRvGvdBNtAIlAJVjGsE5NnKVuptWcpjQlSMCfw9gcSmQ/C0jYbk8J15VlaFEoENcL2uKBcwt4WMUvrCdpoE+xkEPG5OPz/KOws3dpVukVYRauEMWaNFOFsZrA0YOZZ49tAzuv1XA1uKBoitN60ERyF9wnYVMi8h4Vrz5h0YhiQn703c9jgZzo78LahLjGHJXw2SJQxltynYEEHSlZe+w42Ngn2FfUTloDUljaY04QxwaYMBo97Jl1hzGC4EfhU9s+FAewwZJ0X3yKW27FQUq2gZi0lpHrVDjTCxZHQhF/BajBIGDPNIdDKBYVM9QDMAg9MteIZWIv9UIPvfK15WJ0C7Jv7+UVuXZ494VkuFO/loxfGca0QQrJNlV4Tx5N0CRjiZnOkiZqpn2fZVSLeN9+48VW8+uSruPjIK8yu7wYZf+TQv+Ajhzh38t/6fHT6bp+Pfu3hXt1v/snz+PJ9wB6wB+wBe8AesAfsAfsPH38BIIHPfeZ8jPsAAAAASUVORK5CYII=';
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ---------- roteiro de telas ---------- */
+const telas = [{tipo:'abertura'}];
+D.blocos.forEach((p,i)=>telas.push({tipo:'bloco',i:i}));
+telas.push({tipo:'intervalo'});
+D.frases.forEach((f,i)=>telas.push({tipo:'frase',i:i}));
+telas.push({tipo:'fim'});
+const ULTIMA = telas.length - 1;
+let atual = 0;
+const resp = { nome:'', email:'', mais:{}, menos:{}, frase:{} };
+
+const palco   = document.getElementById('palco');
+const btVolta = document.getElementById('btVoltar');
+const btSegue = document.getElementById('btSeguir');
+const dica    = document.getElementById('dica');
+
+function totalRespondidas(){
+  return Object.keys(resp.mais).length + Object.keys(resp.menos).length + Object.keys(resp.frase).length;
+}
+const TOTAL = D.blocos.length*2 + D.frases.length;
+
+function montaTela(n){
+  const t = telas[n];
+  let h = '';
+  if(t.tipo === 'abertura'){
+    h = '<div class="tela ativa">' +
+        '<h1>Fit Cultural</h1>' +
+        '<p class="ajuda" style="font-style:italic;color:var(--azul);margin-bottom:14px">Dividimos para Multiplicar.</p>' +
+        '<p class="ajuda">Não existe resposta certa ou errada. Responda pensando em como você <strong>realmente age hoje</strong>, e não em como acha que deveria agir. São 44 perguntas rápidas, cerca de 10 minutos.</p>' +
+        '<label class="campo" for="nome">Seu nome completo</label>' +
+        '<input type="text" id="nome" autocomplete="name" placeholder="Como você assina seu nome" value="'+esc(resp.nome)+'">' +
+        '<label class="campo" for="email">Seu e-mail</label>' +
+        '<input type="email" id="email" autocomplete="email" placeholder="voce@email.com" value="'+esc(resp.email)+'">' +
+        '<div class="aviso" id="aviso"></div></div>';
+  }
+  else if(t.tipo === 'bloco'){
+    const pal = D.blocos[t.i];
+    h = '<div class="tela ativa"><div class="etiqueta">Parte 1 &middot; bloco '+(t.i+1)+' de '+D.blocos.length+'</div>' +
+        '<h2>Destas quatro palavras…</h2>' +
+        '<p class="mini">A que MAIS combina com você</p><div class="grade">';
+    pal.forEach((p,j)=>{
+      const sel = resp.mais[t.i]===p ? ' checked' : '';
+      const dis = resp.menos[t.i]===p ? ' disabled' : '';
+      h += '<label class="op"><input type="radio" name="m'+t.i+'" value="'+esc(p)+'"'+sel+dis+'><span>'+esc(p)+'</span></label>';
+    });
+    h += '</div><p class="mini">A que MENOS combina com você</p><div class="grade">';
+    pal.forEach((p,j)=>{
+      const sel = resp.menos[t.i]===p ? ' checked' : '';
+      const dis = resp.mais[t.i]===p ? ' disabled' : '';
+      h += '<label class="op"><input type="radio" name="x'+t.i+'" value="'+esc(p)+'"'+sel+dis+'><span>'+esc(p)+'</span></label>';
+    });
+    h += '</div></div>';
+  }
+  else if(t.tipo === 'intervalo'){
+    h = '<div class="tela ativa centro"><div class="etiqueta">Parte 1 concluída</div>' +
+        '<h1>Agora, o seu jeito de agir</h1>' +
+        '<p class="ajuda">Nas próximas telas aparecem frases do dia a dia. Diga <strong>com que frequência</strong> cada uma descreve você — de Nunca a Sempre.</p>' +
+        '<p class="ajuda">São '+D.frases.length+' frases. Vá no instinto: a primeira resposta costuma ser a mais verdadeira.</p></div>';
+  }
+  else if(t.tipo === 'frase'){
+    h = '<div class="tela ativa"><div class="etiqueta">Parte 2 &middot; frase '+(t.i+1)+' de '+D.frases.length+'</div>' +
+        '<h2>'+esc(D.frases[t.i])+'</h2>' +
+        '<p class="ajuda">Com que frequência isso descreve você?</p><div class="escala">';
+    D.escala.forEach((rot,j)=>{
+      const sel = resp.frase[t.i]===(j+1) ? ' checked' : '';
+      h += '<label class="op"><input type="radio" name="f'+t.i+'" value="'+(j+1)+'"'+sel+'><span><b>'+(j+1)+'</b>'+esc(rot)+'</span></label>';
+    });
+    h += '</div></div>';
+  }
+  else {
+    h = '<div class="tela ativa centro">' +
+        '<div id="enviando"><div class="giro"></div><p class="ajuda">Enviando suas respostas…</p></div>' +
+        '<div id="sucesso" style="display:none">' +
+          '<div class="selo"><svg viewBox="0 0 24 24"><polyline points="4 13 9 18 20 6"></polyline></svg></div>' +
+          '<h1>Tudo certo!</h1><p class="ajuda">Suas respostas foram enviadas. Você não precisa fazer mais nada — obrigado pelo seu tempo.</p>' +
+        '</div>' +
+        '<div id="manual" style="display:none">' +
+          '<h1 id="tituloManual">Quase lá!</h1>' +
+          '<p class="ajuda" id="textoManual">Clique abaixo: seu programa de e-mail abre com a mensagem pronta, endereçada ao RH da Multiplica. É só apertar <strong>Enviar</strong>.</p>' +
+          '<div class="btns"><button type="button" id="btEmail">Enviar por e-mail</button></div>' +
+          '<div class="alt">Se o e-mail não abrir, use uma destas opções e envie para <strong>'+esc(D.destino)+'</strong>:' +
+            '<div class="btns"><button type="button" class="sec" id="btCopiar">Copiar respostas</button>' +
+            '<button type="button" class="sec" id="btBaixar">Baixar arquivo (.csv)</button></div>' +
+            '<div class="copiado" id="copiado">Copiado para a área de transferência.</div>' +
+            '<textarea id="saida" readonly aria-label="Respostas"></textarea></div>' +
+        '</div></div>';
+  }
+  palco.innerHTML = h;
+  if(t.tipo === 'abertura'){
+    document.getElementById('nome').addEventListener('input', e=>{ resp.nome = e.target.value; });
+    document.getElementById('email').addEventListener('input', e=>{ resp.email = e.target.value; });
+  }
+  palco.querySelectorAll('input[type=radio]').forEach(r=>{
+    r.addEventListener('change', ()=>{
+      const nm = r.name;
+      if(nm[0]==='m'){ resp.mais[+nm.slice(1)] = r.value; }
+      else if(nm[0]==='x'){ resp.menos[+nm.slice(1)] = r.value; }
+      else { resp.frase[+nm.slice(1)] = +r.value; }
+      atualizaTopo();
+      if(telas[atual].tipo === 'frase'){ setTimeout(()=>avanca(), 260); }
+      else if(telas[atual].tipo === 'bloco'){
+        const i = telas[atual].i;
+        montaTela(atual);                       // redesenha para aplicar o bloqueio
+        if(resp.mais[i] && resp.menos[i]){ setTimeout(()=>avanca(), 300); }
+      }
+    });
+  });
+  atualizaTopo();
+}
+
+function atualizaTopo(){
+  const n = totalRespondidas();
+  document.getElementById('preench').style.width = (n/TOTAL*100) + '%';
+  document.getElementById('passo').textContent = n + ' / ' + TOTAL;
+  btVolta.style.visibility = (atual === 0 || atual === ULTIMA) ? 'hidden' : 'visible';
+  const t = telas[atual];
+  if(t.tipo === 'fim'){ btSegue.style.display='none'; dica.textContent=''; return; }
+  btSegue.style.display = '';
+  if(t.tipo === 'abertura'){ btSegue.textContent = 'Começar'; dica.textContent = ''; }
+  else if(t.tipo === 'intervalo'){ btSegue.textContent = 'Seguir'; dica.textContent = ''; }
+  else if(t.tipo === 'bloco'){
+    const ok = resp.mais[t.i] && resp.menos[t.i];
+    btSegue.textContent = 'Continuar';
+    dica.textContent = ok ? '' : 'Escolha uma palavra em cada pergunta';
+  } else {
+    btSegue.textContent = atual === ULTIMA-1 ? 'Concluir' : 'Continuar';
+    dica.textContent = resp.frase[t.i] ? '' : 'Toque em uma opção de 1 a 5';
+  }
+}
+
+function podeAvancar(){
+  const t = telas[atual];
+  if(t.tipo === 'abertura'){
+    if(!resp.nome.trim()){
+      const a = document.getElementById('aviso');
+      a.textContent = 'Por favor, informe o seu nome para começarmos.'; a.style.display = 'block';
+      document.getElementById('nome').focus(); return false;
+    }
+    return true;
+  }
+  if(t.tipo === 'bloco') return !!(resp.mais[t.i] && resp.menos[t.i]);
+  if(t.tipo === 'frase') return !!resp.frase[t.i];
+  return true;
+}
+function avanca(){
+  if(!podeAvancar()) return;
+  if(atual < ULTIMA){ atual++; montaTela(atual); window.scrollTo({top:0,behavior:'smooth'});
+    if(telas[atual].tipo === 'fim'){ concluir(); } }
+}
+function volta(){ if(atual > 0){ atual--; montaTela(atual); window.scrollTo({top:0,behavior:'smooth'}); } }
+btSegue.addEventListener('click', avanca);
+btVolta.addEventListener('click', volta);
+document.addEventListener('keydown', e=>{
+  const t = telas[atual];
+  if(e.key === 'Enter' && t.tipo !== 'fim'){ e.preventDefault(); avanca(); }
+  if(t.tipo === 'frase' && e.key >= '1' && e.key <= '5'){
+    const op = palco.querySelectorAll('input[type=radio]')[+e.key - 1];
+    if(op){ op.checked = true; op.dispatchEvent(new Event('change')); }
+  }
+});
+
+/* ---------- saida: mesmas 47 colunas de sempre ---------- */
+function hoje(){ const d=new Date(), p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+function montaLinhas(){
+  const cab=[D.tituloNome,D.tituloEmail,D.tituloData];
+  const val=[resp.nome.trim(), resp.email.trim(), hoje()];
+  D.blocos.forEach((_,i)=>{ cab.push('Bloco '+(i+1)+' - qual palavra MAIS combina com você?'); val.push(resp.mais[i]||''); });
+  D.blocos.forEach((_,i)=>{ cab.push('Bloco '+(i+1)+' - qual palavra MENOS combina com você?'); val.push(resp.menos[i]||''); });
+  D.frases.forEach((f,i)=>{ cab.push(f); val.push(resp.frase[i]||''); });
+  return [cab,val];
+}
+function mostraManual(titulo,texto){
+  document.getElementById('enviando').style.display='none';
+  document.getElementById('sucesso').style.display='none';
+  const m=document.getElementById('manual');
+  if(titulo) document.getElementById('tituloManual').textContent=titulo;
+  if(texto)  document.getElementById('textoManual').innerHTML=texto;
+  m.style.display='block';
+  ligaBotoes();
+}
+function concluir(){
+  const [cab,val]=montaLinhas();
+  if(!ENDPOINT){ document.getElementById('saida').value=val.join('\t'); mostraManual(); return; }
+  document.getElementById('saida').value=val.join('\t');
+  const linha={}; cab.forEach((n,i)=>linha[n]=val[i]);
+  const corpo=JSON.stringify({segredo:SEGREDO,candidato:val[0],linha:linha});
+  const tempo=setTimeout(()=>mostraManual('Não conseguimos confirmar o envio.',
+    'Pode ser instabilidade de conexão. Para garantir, envie por e-mail no botão abaixo.'),25000);
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:corpo})
+    .then(r=>r.ok ? r.json() : {ok:false})
+    .then(j=>{ clearTimeout(tempo);
+      if(j && j.ok===true){ document.getElementById('enviando').style.display='none';
+        document.getElementById('manual').style.display='none';
+        document.getElementById('sucesso').style.display='block'; }
+      else mostraManual('Não conseguimos enviar automaticamente.','Suas respostas não foram perdidas. Use o botão abaixo para enviar por e-mail.'); })
+    .catch(()=>{ clearTimeout(tempo);
+      mostraManual('Não conseguimos enviar automaticamente.','Verifique sua conexão e use o botão abaixo.'); });
+}
+function ligaBotoes(){
+  const be=document.getElementById('btEmail'); if(!be || be.dataset.on) return;
+  be.dataset.on='1';
+  be.addEventListener('click',()=>{
+    const [cab,val]=montaLinhas();
+    const corpo='Segue minha resposta do formulario Fit Cultural.\r\n\r\nNome: '+val[0]+
+      '\r\nE-mail: '+val[1]+'\r\nData: '+val[2]+
+      '\r\n\r\n--- LINHA PARA A PLANILHA (colar na aba IMPORTAR, a partir da linha 14) ---\r\n'+
+      val.join('\t')+'\r\n';
+    window.location.href='mailto:'+D.destino+'?subject='+encodeURIComponent('Fit Cultural - '+val[0])+
+      '&body='+encodeURIComponent(corpo);
+  });
+  document.getElementById('btCopiar').addEventListener('click',()=>{
+    const ta=document.getElementById('saida');
+    const mostra=()=>{ const c=document.getElementById('copiado'); c.style.display='block';
+      setTimeout(()=>c.style.display='none',2600); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(mostra,()=>{ta.select();document.execCommand('copy');mostra();});
+    } else { ta.select(); document.execCommand('copy'); mostra(); }
+  });
+  document.getElementById('btBaixar').addEventListener('click',()=>{
+    const [cab,val]=montaLinhas();
+    const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+    const csv='\uFEFF'+cab.map(q).join(';')+'\r\n'+val.map(q).join(';')+'\r\n';
+    const nm=(resp.nome.trim()||'candidato').replace(/[^\wÀ-ÿ \-]/g,'').replace(/\s+/g,'_');
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    a.download='FitCultural_'+nm+'.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(a.href);
+  });
+}
+montaTela(0);
+</script>
+</body>
+</html>
